@@ -1,0 +1,21 @@
+
+# Fisiere generate de CMake
+/build/
+
+# Chei API si configuratii private
+.env
+.env.*
+!.env.example
+
+# Memoria si datele personale ale lui JARVIS
+/memory/
+/learning/
+/journal/
+/identity.md
+
+# Configuratii locale VS Code
+.vscode/
+
+# Fisiere temporare
+*.log
+*.tmp
