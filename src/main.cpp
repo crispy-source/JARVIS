@@ -1,41 +1,26 @@
+#include "jarvis/commands.hpp"
 #include <iostream>
 #include <string>
-#include <unordered_map>
-#include <functional>
 
 using namespace std;
 
-bool showStatus()
-{
-    cout << "JARVIS >All systems operational. \n";
-    return true;
-}
-
-bool showHelp()
-{
-    cout << "JARVIS > Available commands: help, status, exit\n";
-    return true;
-}
-
-bool exitJarvis()
-{
-    cout << "JARVIS > Goodbye\n";
-    return false;
-}
 
 int main()
 {
-    cout << " JARVIS v0.2 " << endl;
+    cout << " JARVIS v0.3 " << endl;
     cout << "System initialized " << endl;
 
     string input;
 
-    unordered_map<string, function<bool()>> commands;
+    CommandMap commands;
+
     bool running = true;
 
     commands["status"] = showStatus;
     commands["help"] = showHelp;
     commands["exit"] = exitJarvis;
+    commands["test_error"] = testError;
+
     while (running)
     {
         cout << "You > ";
@@ -46,8 +31,13 @@ int main()
             continue;
 
         if (commands.count(input))
-            running = commands[input]();
+        {
+            CommandResponse response = commands[input]();
+            cout << "JARVIS > " << response.message << endl;
 
+            if (response.result == CommandResult::Exit)
+                running = false;
+        }
         else
             cout << "JARVIS > Unknown command.\n";
     }
