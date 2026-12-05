@@ -16,3 +16,9 @@ add_executable(jarvis
 
 # Specifică directorul de căutare al headerelor
 target_include_directories(jarvis PRIVATE include)
+
+#Adaugă biblioteca nlohmann_json ca dependență(pt a putea folosi JSON)
+find_package(nlohmann_json REQUIRED)
+
+#Definește legătura dintre executabil și biblioteca nlohmann_json
+target_link_libraries(jarvis PRIVATE nlohmann_json::nlohmann_json)
